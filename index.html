@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-time form validation</title>
+    <style>
+        .main_box{
+            height: 450px;
+            width: 400px;
+            border: 2px dashed black;
+            margin-top: 200px;
+            margin-left: 300px;
+            background-color: crimson;
+            color: white;
+        }
+        .sec_box{
+            height: 475px;
+        }
+        .title{
+            font-size: xxx-large;
+        }
+        .form{
+            margin-left: 50px;
+        }
+        button{
+            background-color: black;
+            color: white;
+            font-family: monospace;
+            font-size: x-large;
+            border: 0cap;
+            width: 120px;
+            height: 40px;
+            border-radius: 15px;
+        }
+        body{
+            background-color: black;
+        }
+    
+    </style>
+</head>
+<body>
+    <div class="main_box">
+        <div class="sec_box">
+        <center><h1 class="title">Sign up</h1></center>
+    <form action="" class="form">
+        <h2>Name:</h2><input type="text" name="" id="name">
+        <h2>Password:</h2><input type="password" name="" id="password">
+        <h2>Email:</h2><input type="email" name="" id="email"><br>
+        <br>
+        <center><button type="button" onclick="validate(event)">Submit</button></center>    
+    </div>
+    </form> 
+    <center><h1 id="message"></h1></center>  
+    </div>
+
+
+
+
+    <script>
+        function validate(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("name").value;
+            const password = document.getElementById('password').value;
+            const email = document.getElementById("email").value;
+            const warning = document.getElementById("message");
+
+            let message = '';
+
+            if (name === '') {
+                message = 'Enter your Name.';
+                warning.style.color = 'red';
+                } else if (password === '') {
+                    message = 'Enter a Password.';
+                    warning.style.color = 'red';
+                } else if (email === '') {
+                    message = 'Enter a Email.';
+                    warning.style.color = 'red';
+                } else {
+                    message = 'Login successful!';
+                    warning.style.color = 'green';
+                }
+
+                warning.innerText = message;
+            }
+
+    </script>
+</body>
+</html>
